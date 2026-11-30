@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OtoRehber</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10151d;color:white;font-family:Arial,sans-serif}
+header{background:#0879df;padding:25px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.card{background:#1c2633;padding:22px;border-radius:14px;margin-bottom:18px}
+h2{color:#46a5ff}
+input,select,button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;font-size:16px}
+button{background:#0879df;color:white;font-weight:bold;cursor:pointer}
+.result{background:#26394c;padding:15px;margin-top:15px;border-radius:8px}
+footer{text-align:center;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚗 OTOREHBER</h1>
+<p>Otomobil ve lastik bilgi rehberiniz</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🛞 Lastik Ebatı Rehberi</h2>
+<p>Lastik üzerindeki ebatları öğrenin.</p>
+<input id="ebat" placeholder="Örnek: 205/55 R16">
+<button onclick="ebat()">Ebatı Açıkla</button>
+<div id="ebatSonuc" class="result"></div>
+</div>
+
+<div class="card">
+<h2>💨 Lastik Hava Basıncı</h2>
+<p>Aracınızın önerilen basınç değerlerini öğrenin.</p>
+<input id="marka" placeholder="Araç markası">
+<input id="model" placeholder="Araç modeli">
+<input id="yil" placeholder="Model yılı">
+<button onclick="basinc()">Bilgi Göster</button>
+<div id="basincSonuc" class="result"></div>
+</div>
+
+<div class="card">
+<h2>📅 DOT Üretim Tarihi</h2>
+<p>Lastiğinizin üretim tarihini öğrenin.</p>
+<input id="dot" placeholder="Örnek: 1825">
+<button onclick="dotHesapla()">Tarihi Öğren</button>
+<div id="dotSonuc" class="result"></div>
+</div>
+
+<div class="card">
+<h2>🔧 Lastik Bakım Bilgileri</h2>
+<ul>
+<li>Lastik basıncını düzenli kontrol edin.</li>
+<li>Lastiklerde düzensiz aşınma olup olmadığını inceleyin.</li>
+<li>Mevsime uygun lastik kullanın.</li>
+<li>Bijon sıkılığını ve balansı kontrol ettirin.</li>
+</ul>
+</div>
+
+</div>
+
+<footer>OTO REHBER © 2026</footer>
+
+<script>
+function ebat(){
+let v=document.getElementById("ebat").value.trim();
+let m=v.match(/^(\d{3})\/(\d{2})\s*[Rr](\d{2})$/);
+document.getElementById("ebatSonuc").innerHTML=m?
+"Lastik genişliği: "+m[1]+" mm<br>Yanak yüksekliği: "+(m[1]*m[2]/100)+" mm<br>Jant çapı: "+m[3]+" inç":
+"Geçerli bir ebat girin. Örnek: 205/55 R16";
+}
+function basinc(){
+document.getElementById("basincSonuc").innerHTML=
+"Aracınızın marka ve model bilgileri alındı.<br>Kesin basınç değerini sürücü kapısı etiketinden veya araç kullanım kılavuzundan kontrol edin.";
+}
+function dotHesapla(){
+let v=document.getElementById("dot").value.trim();
+let m=v.match(/^\d{4}$/);
+document.getElementById("dotSonuc").innerHTML=m?
+"Üretim haftası: "+v.substring(0,2)+"<br>Üretim yılı: 20"+v.substring(2)+"<br>Bu lastik "+v.substring(0,2)+". haftada üretilmiştir.":
+"4 rakamlı DOT kodunun son 4 hanesini girin.";
+}
+</script>
+</body>
+</html>
