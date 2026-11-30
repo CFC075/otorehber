@@ -3,91 +3,127 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OtoRehber</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10151d;color:white;font-family:Arial,sans-serif}
-header{background:#0879df;padding:25px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin-bottom:0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.card{background:#1c2633;padding:22px;border-radius:14px;margin-bottom:18px}
-h2{color:#46a5ff}
-input,select,button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;font-size:16px}
-button{background:#0879df;color:white;font-weight:bold;cursor:pointer}
-.result{background:#26394c;padding:15px;margin-top:15px;border-radius:8px}
-footer{text-align:center;padding:25px;color:#aaa}
+body{margin:0;background:#080a0e;color:white;font-family:Arial}
+header{background:#111720;padding:24px;border-bottom:1px solid #333}
+.logo{font-size:28px;font-weight:bold;letter-spacing:2px}
+.logo span,h2 span{color:#389cff}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
+nav a{color:#ddd;text-decoration:none}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#1b2b40,#080a0e)}
+.hero h1{font-size:36px}
+.hero h1 span{color:#389cff}
+.hero p,.info{color:#aaa;line-height:1.8}
+.container{max-width:850px;margin:auto;padding:16px}
+.card{background:#131923;border:1px solid #303b49;border-radius:15px;padding:22px;margin:20px 0}
+input{width:100%;padding:14px;margin:8px 0;background:#090e14;color:white;border:1px solid #354354;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#1878d1;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:10px}
+.result{background:#202d3b;padding:16px;margin-top:15px;border-radius:9px;line-height:1.9}
+footer{text-align:center;padding:30px;color:#888}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🚗 OTOREHBER</h1>
-<p>Otomobil ve lastik bilgi rehberiniz</p>
+<div class="logo">OTO<span>REHBER</span> 🚗</div>
+<nav>
+<a href="#ebat">Lastik Ebatı</a>
+<a href="#dot">DOT Tarihi</a>
+<a href="#basinc">Hava Basıncı</a>
+<a href="#bakim">Bakım</a>
+</nav>
 </header>
 
-<div class="container">
+<section class="hero">
+<h1>Otomobil Dünyasına <span>Hoş Geldin.</span></h1>
+<p>Araç ve lastik bilgileri tek bir yerde.</p>
+</section>
 
-<div class="card">
-<h2>🛞 Lastik Ebatı Rehberi</h2>
-<p>Lastik üzerindeki ebatları öğrenin.</p>
-<input id="ebat" placeholder="Örnek: 205/55 R16">
-<button onclick="ebat()">Ebatı Açıkla</button>
-<div id="ebatSonuc" class="result"></div>
+<main class="container">
+
+<div class="card" id="ebat">
+<h2>🛞 <span>Lastik Ebatı Hesaplama</span></h2>
+<p class="info">Örnek: 205/55 R16</p>
+<input id="ebatInput" placeholder="Lastik ebatını gir">
+<button onclick="hesapla()">HESAPLA</button>
+<div id="ebatSonuc"></div>
 </div>
 
-<div class="card">
-<h2>💨 Lastik Hava Basıncı</h2>
-<p>Aracınızın önerilen basınç değerlerini öğrenin.</p>
+<div class="card" id="dot">
+<h2>📅 <span>DOT Üretim Tarihi</span></h2>
+<p class="info">Son dört DOT rakamını gir.</p>
+<input id="dotInput" maxlength="4" placeholder="Örnek: 1825">
+<button onclick="dotHesapla()">TARİHİ ÖĞREN</button>
+<div id="dotSonuc"></div>
+</div>
+
+<div class="card" id="basinc">
+<h2>💨 <span>Lastik Hava Basıncı</span></h2>
 <input id="marka" placeholder="Araç markası">
 <input id="model" placeholder="Araç modeli">
 <input id="yil" placeholder="Model yılı">
-<button onclick="basinc()">Bilgi Göster</button>
-<div id="basincSonuc" class="result"></div>
+<button onclick="basinc()">BİLGİ GÖSTER</button>
+<div id="basincSonuc"></div>
+</div>
+
+<div class="card" id="bakim">
+<h2>🔧 <span>Lastik Bakım Rehberi</span></h2>
+<p class="info">
+• Lastik basıncını düzenli kontrol et.<br><br>
+• Diş derinliğini incele.<br><br>
+• Mevsime uygun lastik kullan.<br><br>
+• Düzensiz aşınmaları kontrol ettir.<br><br>
+• Rot ve balans ayarlarını yaptır.
+</p>
 </div>
 
 <div class="card">
-<h2>📅 DOT Üretim Tarihi</h2>
-<p>Lastiğinizin üretim tarihini öğrenin.</p>
-<input id="dot" placeholder="Örnek: 1825">
-<button onclick="dotHesapla()">Tarihi Öğren</button>
-<div id="dotSonuc" class="result"></div>
+<h2>📘 <span>Lastik Terimleri</span></h2>
+<p class="info">
+<strong>DOT:</strong> Üretim tarihi kodu.<br><br>
+<strong>XL:</strong> Yüksek yük kapasiteli lastik.<br><br>
+<strong>R:</strong> Radyal lastik yapısı.<br><br>
+<strong>Bar:</strong> Basınç ölçü birimi.
+</p>
 </div>
+</main>
 
-<div class="card">
-<h2>🔧 Lastik Bakım Bilgileri</h2>
-<ul>
-<li>Lastik basıncını düzenli kontrol edin.</li>
-<li>Lastiklerde düzensiz aşınma olup olmadığını inceleyin.</li>
-<li>Mevsime uygun lastik kullanın.</li>
-<li>Bijon sıkılığını ve balansı kontrol ettirin.</li>
-</ul>
-</div>
-
-</div>
-
-<footer>OTO REHBER © 2026</footer>
+<footer>
+<div class="logo">OTO<span>REHBER</span></div>
+<p>Otomobil dünyasının bilgi merkezi.</p>
+© 2026 OtoRehber
+</footer>
 
 <script>
-function ebat(){
-let v=document.getElementById("ebat").value.trim();
+function hesapla(){
+let v=document.getElementById("ebatInput").value.trim();
 let m=v.match(/^(\d{3})\/(\d{2})\s*[Rr](\d{2})$/);
-document.getElementById("ebatSonuc").innerHTML=m?
-"Lastik genişliği: "+m[1]+" mm<br>Yanak yüksekliği: "+(m[1]*m[2]/100)+" mm<br>Jant çapı: "+m[3]+" inç":
-"Geçerli bir ebat girin. Örnek: 205/55 R16";
-}
-function basinc(){
-document.getElementById("basincSonuc").innerHTML=
-"Aracınızın marka ve model bilgileri alındı.<br>Kesin basınç değerini sürücü kapısı etiketinden veya araç kullanım kılavuzundan kontrol edin.";
+let r=document.getElementById("ebatSonuc");
+if(!m){r.innerHTML='<div class="result">Örnek: 205/55 R16 gir.</div>';return;}
+let g=+m[1],y=+m[2],j=+m[3];
+let yan=g*y/100;
+let cap=j*25.4+2*yan;
+r.innerHTML='<div class="result">Genişlik: '+g+' mm<br>Yanak: '+yan+' mm<br>Jant: '+j+' inç<br>Toplam çap: '+cap.toFixed(1)+' mm</div>';
 }
 function dotHesapla(){
-let v=document.getElementById("dot").value.trim();
-let m=v.match(/^\d{4}$/);
-document.getElementById("dotSonuc").innerHTML=m?
-"Üretim haftası: "+v.substring(0,2)+"<br>Üretim yılı: 20"+v.substring(2)+"<br>Bu lastik "+v.substring(0,2)+". haftada üretilmiştir.":
-"4 rakamlı DOT kodunun son 4 hanesini girin.";
+let v=document.getElementById("dotInput").value.trim();
+let r=document.getElementById("dotSonuc");
+if(!/^\d{4}$/.test(v)||+v.slice(0,2)<1||+v.slice(0,2)>53){
+r.innerHTML='<div class="result">Geçerli 4 haneli kod gir.</div>';return;
+}
+r.innerHTML='<div class="result">Üretim haftası: '+v.slice(0,2)+'. hafta<br>Üretim yılı: 20'+v.slice(2)+'</div>';
+}
+function basinc(){
+let m=document.getElementById("marka").value;
+let d=document.getElementById("model").value;
+let y=document.getElementById("yil").value;
+let r=document.getElementById("basincSonuc");
+if(!m||!d||!y){r.innerHTML='<div class="result">Tüm alanları doldur.</div>';return;}
+r.innerHTML='<div class="result">'+m+' '+d+' ('+y+')<br>Kesin basınç değerleri aracın kapı içindeki etiketinden veya kullanım kılavuzundan kontrol edilmelidir.</div>';
 }
 </script>
 </body>
 </html>
+
